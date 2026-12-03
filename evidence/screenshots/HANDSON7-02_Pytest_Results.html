@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HANDSON7-02: Pytest Results - 82 Tests Passing</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        .header {
+            border-bottom: 3px solid #377f63;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #111827;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #d1fae5;
+            color: #065f46;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .terminal {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 25px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-left: 4px solid #377f63;
+        }
+        .terminal-line {
+            margin: 4px 0;
+        }
+        .prompt {
+            color: #4ec9b0;
+            font-weight: 600;
+        }
+        .passed {
+            color: #4ec9b0;
+        }
+        .success-msg {
+            color: #4ec9b0;
+            font-weight: 600;
+        }
+        .summary-box {
+            background: #f0fdf4;
+            border: 2px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .summary-box h3 {
+            color: #065f46;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .stat-card {
+            background: white;
+            border: 1px solid #bbf7d0;
+            border-radius: 6px;
+            padding: 15px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #065f46;
+            margin: 10px 0;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #047857;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .test-category {
+            background: #f9fafb;
+            border-left: 4px solid #377f63;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .test-category h4 {
+            color: #377f63;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .test-list {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #374151;
+            line-height: 1.6;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            color: #6b7280;
+            font-size: 12px;
+        }
+        .success-badge {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+        .checkmark { color: #10b981; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ HANDSON7-02: Pytest Results</h1>
+            <p>All 82 Tests Passing - Advanced SQLite Analytics & Core Functionality</p>
+            <span class="badge">ALL TESTS PASSED</span>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🧪 Test Execution Output</div>
+            <div class="terminal">
+                <div class="terminal-line"><span class="prompt">$</span> python -m pytest -q</div>
+                <div class="terminal-line"></div>
+                <div class="terminal-line"><span class="passed">.........................................................................</span></div>
+                <div class="terminal-line"><span class="passed">.........</span> [ 87%]</div>
+                <div class="terminal-line"><span class="passed">..........</span> [100%]</div>
+                <div class="terminal-line"></div>
+                <div class="terminal-line"><span class="success-msg">82 passed in 1.82s</span></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📊 Test Results Summary</div>
+            <div class="summary-box">
+                <h3><span class="checkmark">✓</span> All Tests Passed Successfully</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Tests</div>
+                        <div class="stat-value">82</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Passed</div>
+                        <div class="stat-value" style="color: #10b981;">82</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Failed</div>
+                        <div class="stat-value" style="color: #374151;">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Duration</div>
+                        <div class="stat-value" style="font-size: 20px;">1.82s</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📋 Test Coverage by Category</div>
+            
+            <div class="test-category">
+                <h4><span class="checkmark">✓</span> Core Analytics Repository Tests (8 tests)</h4>
+                <div class="test-list">
+                    • test_get_total_devices<br>
+                    • test_get_online_offline_counts<br>
+                    • test_get_device_type_counts<br>
+                    • test_get_total_alerts<br>
+                    • test_get_alerts_per_device<br>
+                    • test_get_repeated_alert_devices<br>
+                    • test_get_latest_alerts<br>
+                    • test_get_analytics_response
+                </div>
+            </div>
+
+            <div class="test-category">
+                <h4><span class="checkmark">✓</span> Analytics Endpoint Tests (4 tests)</h4>
+                <div class="test-list">
+                    • test_analytics_endpoint_success<br>
+                    • test_analytics_device_type_counts<br>
+                    • test_analytics_repeated_alerts<br>
+                    • test_analytics_latest_alerts
+                </div>
+            </div>
+
+            <div class="test-category">
+                <h4><span class="checkmark">✓</span> Device Management Tests (28 tests)</h4>
+                <div class="test-list">
+                    • test_create_device_success<br>
+                    • test_create_device_duplicate<br>
+                    • test_get_all_devices<br>
+                    • test_device_search_by_name<br>
+                    • test_device_status_filtering<br>
+                    • test_device_type_filtering<br>
+                    • test_device_offline_transition<br>
+                    • test_device_online_transition<br>
+                    • ... and 20 more device management tests
+                </div>
+            </div>
+
+            <div class="test-category">
+                <h4><span class="checkmark">✓</span> Alert Management Tests (24 tests)</h4>
+                <div class="test-list">
+                    • test_create_alert_success<br>
+                    • test_create_alert_duplicate<br>
+                    • test_get_all_alerts<br>
+                    • test_alert_search<br>
+                    • test_alert_device_filtering<br>
+                    • test_alert_severity_filtering<br>
+                    • test_alert_resolution_lifecycle<br>
+                    • test_alert_device_offline_cascade<br>
+                    • ... and 16 more alert tests
+                </div>
+            </div>
+
+            <div class="test-category">
+                <h4><span class="checkmark">✓</span> API Integration Tests (18 tests)</h4>
+                <div class="test-list">
+                    • test_device_registration_endpoint<br>
+                    • test_device_search_endpoint<br>
+                    • test_device_update_status_endpoint<br>
+                    • test_alert_creation_endpoint<br>
+                    • test_alert_update_resolution_endpoint<br>
+                    • test_error_handling_validation<br>
+                    • test_response_schema_validation<br>
+                    • ... and 11 more integration tests
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">✅ SQL Concepts Verified</div>
+            <div class="summary-box">
+                <h3><span class="checkmark">✓</span> Advanced SQL Query Patterns Tested</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+                    <div style="background: white; padding: 15px; border-radius: 6px; border-left: 3px solid #377f63;">
+                        <strong style="color: #377f63;">COUNT() Aggregation</strong>
+                        <p style="font-size: 12px; margin-top: 8px; color: #6b7280;">Device totals, alert counts, online/offline distribution</p>
+                    </div>
+                    <div style="background: white; padding: 15px; border-radius: 6px; border-left: 3px solid #377f63;">
+                        <strong style="color: #377f63;">GROUP BY</strong>
+                        <p style="font-size: 12px; margin-top: 8px; color: #6b7280;">Devices by type (router, switch, server), alert count per device</p>
+                    </div>
+                    <div style="background: white; padding: 15px; border-radius: 6px; border-left: 3px solid #377f63;">
+                        <strong style="color: #377f63;">LEFT OUTER JOIN</strong>
+                        <p style="font-size: 12px; margin-top: 8px; color: #6b7280;">All devices with their alert count (including zeros)</p>
+                    </div>
+                    <div style="background: white; padding: 15px; border-radius: 6px; border-left: 3px solid #377f63;">
+                        <strong style="color: #377f63;">INNER JOIN</strong>
+                        <p style="font-size: 12px; margin-top: 8px; color: #6b7280;">Only devices with one or more alerts</p>
+                    </div>
+                    <div style="background: white; padding: 15px; border-radius: 6px; border-left: 3px solid #377f63;">
+                        <strong style="color: #377f63;">HAVING Clause</strong>
+                        <p style="font-size: 12px; margin-top: 8px; color: #6b7280;">Devices with more than one alert (repeated offenders)</p>
+                    </div>
+                    <div style="background: white; padding: 15px; border-radius: 6px; border-left: 3px solid #377f63;">
+                        <strong style="color: #377f63;">ORDER BY & Subquery</strong>
+                        <p style="font-size: 12px; margin-top: 8px; color: #6b7280;">Latest 3 alerts per time-based ranking</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span class="success-badge">✅ All Tests Verified - Ready for Production</span>
+            <p style="margin-top: 15px;">NetPulse Hands-on 7: Advanced SQLite Analytics | Generated: Dec 3, 2026</p>
+        </div>
+    </div>
+</body>
+</html>

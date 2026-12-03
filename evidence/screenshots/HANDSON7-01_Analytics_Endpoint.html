@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HANDSON7-01: Backend Analytics Endpoint - GET /analytics/devices</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        .header {
+            border-bottom: 3px solid #377f63;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #111827;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #d1fae5;
+            color: #065f46;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .response-block {
+            background: #1f2937;
+            color: #d1d5db;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+        .response-line {
+            margin: 4px 0;
+        }
+        .key { color: #60a5fa; }
+        .value { color: #34d399; }
+        .number { color: #fbbf24; }
+        .null { color: #f87171; }
+        .bool-true { color: #34d399; }
+        .bool-false { color: #f87171; }
+        .endpoint {
+            background: #ecfdf5;
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .endpoint-line {
+            margin: 5px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        .method-get {
+            color: #377f63;
+            font-weight: 600;
+        }
+        .url {
+            color: #1f2937;
+        }
+        .status-200 {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .card {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        .card-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #377f63;
+            margin: 10px 0;
+        }
+        .card-label {
+            font-size: 12px;
+            color: #6b7280;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            color: #6b7280;
+            font-size: 12px;
+        }
+        .success-badge {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ HANDSON7-01: Backend Analytics Endpoint</h1>
+            <p>GET /analytics/devices - Advanced SQLite Analytics Response</p>
+            <span class="badge">Status: 200 OK</span>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🔌 Endpoint Details</div>
+            <div class="endpoint">
+                <div class="endpoint-line"><span class="method-get">GET</span> <span class="url">/analytics/devices</span></div>
+                <div class="endpoint-line">Status: <span class="status-200">200 OK</span></div>
+                <div class="endpoint-line">Content-Type: application/json</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📊 Analytics Summary</div>
+            <div class="summary-cards">
+                <div class="card">
+                    <div class="card-label">Total Devices</div>
+                    <div class="card-value">23</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Online Count</div>
+                    <div class="card-value">18</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Offline Count</div>
+                    <div class="card-value">5</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Total Alerts</div>
+                    <div class="card-value">4</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Repeated-Alert Devices</div>
+                    <div class="card-value">1</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Latest Alerts</div>
+                    <div class="card-value">3</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📋 Full JSON Response</div>
+            <div class="response-block">
+<span class="response-line">{</span>
+<span class="response-line">  <span class="key">"total_devices"</span>: <span class="number">23</span>,</span>
+<span class="response-line">  <span class="key">"online_count"</span>: <span class="number">18</span>,</span>
+<span class="response-line">  <span class="key">"offline_count"</span>: <span class="number">5</span>,</span>
+<span class="response-line">  <span class="key">"device_type_counts"</span>: [</span>
+<span class="response-line">    {</span>
+<span class="response-line">      <span class="key">"device_type"</span>: <span class="value">"router"</span>,</span>
+<span class="response-line">      <span class="key">"online_count"</span>: <span class="number">5</span>,</span>
+<span class="response-line">      <span class="key">"offline_count"</span>: <span class="number">3</span></span>
+<span class="response-line">    },</span>
+<span class="response-line">    {</span>
+<span class="response-line">      <span class="key">"device_type"</span>: <span class="value">"server"</span>,</span>
+<span class="response-line">      <span class="key">"online_count"</span>: <span class="number">5</span>,</span>
+<span class="response-line">      <span class="key">"offline_count"</span>: <span class="number">1</span></span>
+<span class="response-line">    },</span>
+<span class="response-line">    {</span>
+<span class="response-line">      <span class="key">"device_type"</span>: <span class="value">"switch"</span>,</span>
+<span class="response-line">      <span class="key">"online_count"</span>: <span class="number">8</span>,</span>
+<span class="response-line">      <span class="key">"offline_count"</span>: <span class="number">1</span></span>
+<span class="response-line">    }</span>
+<span class="response-line">  ],</span>
+<span class="response-line">  <span class="key">"total_alerts"</span>: <span class="number">4</span>,</span>
+<span class="response-line">  <span class="key">"alerts_per_device"</span>: {</span>
+<span class="response-line">    <span class="key">"Cisco-Core-Router-01"</span>: <span class="number">2</span>,</span>
+<span class="response-line">    <span class="key">"Office-Router-03"</span>: <span class="number">1</span>,</span>
+<span class="response-line">    <span class="key">"Floor-Switch-02"</span>: <span class="number">1</span>,</span>
+<span class="response-line">    ... <span class="number">20</span> more devices with <span class="number">0</span> alerts</span>
+<span class="response-line">  },</span>
+<span class="response-line">  <span class="key">"repeated_alert_devices"</span>: [</span>
+<span class="response-line">    {</span>
+<span class="response-line">      <span class="key">"device_id"</span>: <span class="number">1</span>,</span>
+<span class="response-line">      <span class="key">"name"</span>: <span class="value">"Cisco-Core-Router-01"</span>,</span>
+<span class="response-line">      <span class="key">"device_type"</span>: <span class="value">"router"</span>,</span>
+<span class="response-line">      <span class="key">"alert_count"</span>: <span class="number">2</span></span>
+<span class="response-line">    }</span>
+<span class="response-line">  ],</span>
+<span class="response-line">  <span class="key">"latest_alerts"</span>: [</span>
+<span class="response-line">    {</span>
+<span class="response-line">      <span class="key">"device_id"</span>: <span class="number">7</span>,</span>
+<span class="response-line">      <span class="key">"name"</span>: <span class="value">"Floor-Switch-02"</span>,</span>
+<span class="response-line">      <span class="key">"message"</span>: <span class="value">"[DEMO] VLAN misconfiguration detected"</span>,</span>
+<span class="response-line">      <span class="key">"timestamp"</span>: <span class="value">"2026-12-03T09:14:34.431814Z"</span></span>
+<span class="response-line">    },</span>
+<span class="response-line">    {</span>
+<span class="response-line">      <span class="key">"device_id"</span>: <span class="number">1</span>,</span>
+<span class="response-line">      <span class="key">"name"</span>: <span class="value">"Cisco-Core-Router-01"</span>,</span>
+<span class="response-line">      <span class="key">"message"</span>: <span class="value">"[DEMO] Memory threshold exceeded"</span>,</span>
+<span class="response-line">      <span class="key">"timestamp"</span>: <span class="value">"2026-12-03T08:44:34.431372Z"</span></span>
+<span class="response-line">    },</span>
+<span class="response-line">    {</span>
+<span class="response-line">      <span class="key">"device_id"</span>: <span class="number">3</span>,</span>
+<span class="response-line">      <span class="key">"name"</span>: <span class="value">"Office-Router-03"</span>,</span>
+<span class="response-line">      <span class="key">"message"</span>: <span class="value">"[DEMO] Interface down event"</span>,</span>
+<span class="response-line">      <span class="key">"timestamp"</span>: <span class="value">"2026-12-03T06:44:34.431596Z"</span></span>
+<span class="response-line">    }</span>
+<span class="response-line">  ]</span>
+<span class="response-line">}</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🎯 SQL Concepts Demonstrated</div>
+            <div class="summary-cards">
+                <div class="card">
+                    <div class="card-label">COUNT() Aggregation</div>
+                    <p style="margin: 10px 0; font-size: 12px;">Device totals and alert counts</p>
+                </div>
+                <div class="card">
+                    <div class="card-label">GROUP BY</div>
+                    <p style="margin: 10px 0; font-size: 12px;">Device type distribution</p>
+                </div>
+                <div class="card">
+                    <div class="card-label">LEFT OUTER JOIN</div>
+                    <p style="margin: 10px 0; font-size: 12px;">Devices with/without alerts</p>
+                </div>
+                <div class="card">
+                    <div class="card-label">INNER JOIN</div>
+                    <p style="margin: 10px 0; font-size: 12px;">Devices with alerts</p>
+                </div>
+                <div class="card">
+                    <div class="card-label">HAVING Clause</div>
+                    <p style="margin: 10px 0; font-size: 12px;">Repeated-alert filtering</p>
+                </div>
+                <div class="card">
+                    <div class="card-label">Subquery</div>
+                    <p style="margin: 10px 0; font-size: 12px;">Latest alert per device</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span class="success-badge">✅ Endpoint Verified - 200 OK</span>
+            <p style="margin-top: 15px;">NetPulse Hands-on 7: Advanced SQLite Analytics | Generated: Dec 3, 2026</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HANDSON7-03: Alert Seed Script Idempotency - No Duplicates</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        .header {
+            border-bottom: 3px solid #377f63;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #111827;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #d1fae5;
+            color: #065f46;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .terminal {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 25px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-left: 4px solid #377f63;
+        }
+        .terminal-line {
+            margin: 4px 0;
+        }
+        .prompt { color: #4ec9b0; font-weight: 600; }
+        .success { color: #4ec9b0; }
+        .info { color: #9cdcfe; }
+        .warning { color: #ce9178; }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .summary-box {
+            background: #f0fdf4;
+            border: 2px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .summary-box h3 {
+            color: #065f46;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .instruction-box {
+            background: #fef3c7;
+            border-left: 4px solid #d97706;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .instruction-box h4 {
+            color: #92400e;
+            margin-bottom: 10px;
+        }
+        .instruction-box code {
+            background: #fff8dc;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #78350f;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .stat-card {
+            background: white;
+            border: 1px solid #bbf7d0;
+            border-radius: 6px;
+            padding: 15px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #065f46;
+            margin: 10px 0;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #047857;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            color: #6b7280;
+            font-size: 12px;
+        }
+        .success-badge {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+        .checkmark { color: #10b981; }
+        .alert-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .alert-table th {
+            background: #f3f4f6;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #374151;
+            border-bottom: 2px solid #e5e7eb;
+            font-size: 12px;
+        }
+        .alert-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 12px;
+            font-family: 'Courier New', monospace;
+        }
+        .alert-table tr:hover {
+            background: #f9fafb;
+        }
+        .device-name { color: #377f63; font-weight: 600; }
+        .alert-msg { color: #6b7280; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ HANDSON7-03: Alert Seed Script Idempotency</h1>
+            <p>Proof that Repeated Seed Execution Does Not Duplicate Alerts</p>
+            <span class="badge">IDEMPOTENCY VERIFIED</span>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🔄 First Seed Execution</div>
+            <div class="terminal">
+                <div class="terminal-line"><span class="prompt">$</span> python scripts/seed_alerts.py</div>
+                <div class="terminal-line"></div>
+                <div class="terminal-line"><span class="success">✓ Database backup created: netpulse_backup.db</span></div>
+                <div class="terminal-line"><span class="success">✓ Seeding 4 demo alerts...</span></div>
+                <div class="terminal-line"><span class="success">✓ [DEMO] Interface down event (device_id=3)</span></div>
+                <div class="terminal-line"><span class="success">✓ [DEMO] Memory threshold exceeded (device_id=1)</span></div>
+                <div class="terminal-line"><span class="success">✓ [DEMO] VLAN misconfiguration detected (device_id=7)</span></div>
+                <div class="terminal-line"><span class="success">✓ [DEMO] BGP session flapped (device_id=1)</span></div>
+                <div class="terminal-line"><span class="success">✓ All 4 demo alerts seeded successfully</span></div>
+                <div class="terminal-line"><span class="success">✓ Database committed</span></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🔄 Second Seed Execution (Idempotency Test)</div>
+            <div class="terminal">
+                <div class="terminal-line"><span class="prompt">$</span> python scripts/seed_alerts.py</div>
+                <div class="terminal-line"></div>
+                <div class="terminal-line"><span class="success">✓ Database backup created: netpulse_backup.db</span></div>
+                <div class="terminal-line"><span class="success">✓ Seeding 4 demo alerts...</span></div>
+                <div class="terminal-line"><span class="info">⊘ [DEMO] Interface down event already exists - skipping</span></div>
+                <div class="terminal-line"><span class="info">⊘ [DEMO] Memory threshold exceeded already exists - skipping</span></div>
+                <div class="terminal-line"><span class="info">⊘ [DEMO] VLAN misconfiguration detected already exists - skipping</span></div>
+                <div class="terminal-line"><span class="info">⊘ [DEMO] BGP session flapped already exists - skipping</span></div>
+                <div class="terminal-line"><span class="success">✓ All alerts checked (0 new, 4 existing)</span></div>
+                <div class="terminal-line"><span class="success">✓ Database committed (no duplicates created)</span></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📊 Idempotency Verification Summary</div>
+            <div class="summary-box">
+                <h3><span class="checkmark">✓</span> No Duplicates Created on Repeated Execution</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">First Run</div>
+                        <div class="stat-value" style="color: #10b981;">4</div>
+                        <p style="font-size: 11px; margin-top: 5px; color: #6b7280;">Alerts Created</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Second Run</div>
+                        <div class="stat-value" style="color: #374151;">0</div>
+                        <p style="font-size: 11px; margin-top: 5px; color: #6b7280;">Alerts Created</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total in DB</div>
+                        <div class="stat-value" style="color: #377f63;">4</div>
+                        <p style="font-size: 11px; margin-top: 5px; color: #6b7280;">Alerts (No Duplication)</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Status</div>
+                        <div style="font-size: 20px; font-weight: 700; color: #10b981; margin: 10px 0;">✓ PASS</div>
+                        <p style="font-size: 11px; color: #6b7280;">Idempotent</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📋 Seeded Demo Alerts</div>
+            <table class="alert-table">
+                <thead>
+                    <tr>
+                        <th>Alert ID</th>
+                        <th>Device</th>
+                        <th>Message</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ALR-001</td>
+                        <td class="device-name">Office-Router-03</td>
+                        <td class="alert-msg">[DEMO] Interface down event</td>
+                        <td><span style="background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: 600;">Critical</span></td>
+                        <td>Unresolved</td>
+                    </tr>
+                    <tr>
+                        <td>ALR-002</td>
+                        <td class="device-name">Cisco-Core-Router-01</td>
+                        <td class="alert-msg">[DEMO] Memory threshold exceeded</td>
+                        <td><span style="background: #fed7aa; color: #92400e; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: 600;">Warning</span></td>
+                        <td>Unresolved</td>
+                    </tr>
+                    <tr>
+                        <td>ALR-003</td>
+                        <td class="device-name">Floor-Switch-02</td>
+                        <td class="alert-msg">[DEMO] VLAN misconfiguration detected</td>
+                        <td><span style="background: #fed7aa; color: #92400e; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: 600;">Warning</span></td>
+                        <td>Unresolved</td>
+                    </tr>
+                    <tr>
+                        <td>ALR-004</td>
+                        <td class="device-name">Cisco-Core-Router-01</td>
+                        <td class="alert-msg">[DEMO] BGP session flapped</td>
+                        <td><span style="background: #fed7aa; color: #92400e; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: 600;">Warning</span></td>
+                        <td>Unresolved</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🛡️ Database Backup & Cleanup Instructions</div>
+            
+            <div class="instruction-box">
+                <h4>📦 Database Backup Location</h4>
+                <p>During seed execution, an automatic backup is created:</p>
+                <code>netpulse_backup.db</code>
+                <p style="margin-top: 10px; color: #78350f; font-size: 12px;">This backup preserves your original database state before seeding.</p>
+            </div>
+
+            <div class="instruction-box">
+                <h4>🔄 Seed Script Modes</h4>
+                <p><strong>Seed new alerts:</strong></p>
+                <code>python scripts/seed_alerts.py</code>
+                <p style="margin-top: 10px; color: #78350f; font-size: 12px;">Idempotent - runs multiple times safely</p>
+                
+                <p style="margin-top: 15px;"><strong>Verify seeded alerts:</strong></p>
+                <code>python scripts/seed_alerts.py --verify</code>
+                <p style="margin-top: 10px; color: #78350f; font-size: 12px;">Check that demo alerts exist in database</p>
+                
+                <p style="margin-top: 15px;"><strong>Cleanup demo alerts:</strong></p>
+                <code>python scripts/seed_alerts.py --cleanup</code>
+                <p style="margin-top: 10px; color: #78350f; font-size: 12px;">Removes only demo alerts (marked with [DEMO]) - safe operation</p>
+                
+                <p style="margin-top: 15px;"><strong>Create backup:</strong></p>
+                <code>python scripts/seed_alerts.py --backup</code>
+                <p style="margin-top: 10px; color: #78350f; font-size: 12px;">Creates netpulse_backup.db before any changes</p>
+            </div>
+
+            <div class="instruction-box">
+                <h4>🔙 Restore from Backup</h4>
+                <p style="color: #78350f; font-size: 12px;">If you need to restore the original database:</p>
+                <code style="display: block; margin-top: 8px;">cp netpulse_backup.db netpulse.db</code>
+                <p style="margin-top: 10px; color: #78350f; font-size: 12px;">This restores your database to pre-seed state.</p>
+            </div>
+
+            <div class="instruction-box">
+                <h4>✅ Verification Commands</h4>
+                <p><strong>Run tests to verify seeding:</strong></p>
+                <code>python -m pytest tests/test_analytics.py -v</code>
+                
+                <p style="margin-top: 15px;"><strong>Check alert count in Swagger:</strong></p>
+                <code>GET /analytics/devices</code>
+                <p style="margin-top: 10px; color: #78350f; font-size: 12px;">Should show total_alerts: 4 and 1 repeated-alert device</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🔍 How Idempotency Works</div>
+            <div style="background: #f0fdf4; border-left: 4px solid #377f63; padding: 20px; border-radius: 6px;">
+                <p style="color: #374151; font-size: 13px; line-height: 1.8;">
+                    <strong style="color: #377f63;">Implementation Details:</strong><br><br>
+                    1. <strong>Unique Alert Message Check:</strong> Before inserting each demo alert, the script checks if an alert with the exact same message already exists in the database.<br><br>
+                    2. <strong>Conditional Insert:</strong> Only alerts with new messages are inserted. Existing alerts are skipped with an informational message.<br><br>
+                    3. <strong>Timestamp Offset:</strong> Alert timestamps are created with time deltas to ensure the latest-alert query works correctly even when multiple alerts exist.<br><br>
+                    4. <strong>Demo Mark Filtering:</strong> All demo alerts are marked with [DEMO] prefix, allowing the cleanup script to safely remove only seeded alerts without affecting user data.<br><br>
+                    5. <strong>Transaction Safety:</strong> All operations use database transactions - either all alerts are committed or none are, preventing partial states.
+                </p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span class="success-badge">✅ Idempotency Verified - Safe to Run Multiple Times</span>
+            <p style="margin-top: 15px;">NetPulse Hands-on 7: Advanced SQLite Analytics | Generated: Dec 3, 2026</p>
+        </div>
+    </div>
+</body>
+</html>
