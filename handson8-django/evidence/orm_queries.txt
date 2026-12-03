@@ -1,0 +1,9 @@
+7 objects imported automatically (use -v 2 for details).
+
+all(): ['RTR001', 'RTR002', 'RTR003', 'RTR004', 'RTR005', 'SRV001', 'SRV002', 'SRV003', 'SRV004', 'SRV005', 'SWT001', 'SWT002', 'SWT003', 'SWT004', 'SWT005']
+count(): 15
+filter(status=Offline): ['RTR003', 'SRV003', 'SRV005', 'SWT002']
+filter(device_type=Router): ['RTR001', 'RTR002', 'RTR003', 'RTR004', 'RTR005']
+filter(location=Chennai): ['RTR001', 'SRV001', 'SWT001']
+filter(device_name__icontains=core): ['RTR001', 'SWT002']
+SQL: SELECT "devices_device"."id", "devices_device"."device_id", "devices_device"."device_name", "devices_device"."device_type", "devices_device"."ip_address", "devices_device"."status", "devices_device"."location", "devices_device"."created_at" FROM "devices_device" WHERE "devices_device"."status" = Offline ORDER BY "devices_device"."device_id" ASC

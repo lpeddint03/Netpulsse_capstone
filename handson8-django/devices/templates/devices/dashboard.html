@@ -1,0 +1,25 @@
+{% extends "devices/base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">NETWORK OPERATIONS</p><h1>Network overview</h1><p>Your device health and inventory, directly from SQLite.</p></div>
+  <a class="button" href="{% url 'admin:devices_device_add' %}">+ Add Device</a>
+</section>
+<section class="stats" aria-label="Device statistics">
+  <article class="stat"><p>Total devices</p><strong>{{ totals.total }}</strong><span>Registered network assets</span></article>
+  <article class="stat online"><p>Online</p><strong>{{ totals.online }}</strong><span>Devices currently available</span></article>
+  <article class="stat offline"><p>Offline</p><strong>{{ totals.offline }}</strong><span>Devices requiring attention</span></article>
+  <article class="stat"><p>Locations</p><strong>{{ totals.locations }}</strong><span>Distinct inventory locations</span></article>
+</section>
+<section class="panel overview-panel">
+  <div class="panel-heading"><h2>Manage your network</h2><span class="pill">ORM-backed inventory</span></div>
+  {% if totals.total %}
+  <p>Your inventory contains {{ totals.total }} device{{ totals.total|pluralize }} across {{ totals.locations }} location{{ totals.locations|pluralize }}.</p>
+  <p>Search by name, ID, IP address or location. Combine type and status filters to focus on the devices that matter.</p>
+  {% else %}
+  <h3>No devices yet</h3><p>Your database is empty. Add a device in Django Admin or run the seed command to get started.</p>
+  {% endif %}
+  <div class="actions"><a class="button" href="{% url 'devices:device_list' %}">View device inventory &rarr;</a><a class="button secondary" href="{% url 'admin:devices_device_changelist' %}">Open Django Admin</a></div>
+</section>
+<section class="learning-strip"><strong>Model &rarr; Template &rarr; View</strong><span>Routes select a view; the ORM reads SQLite; Django renders the response as HTML.</span></section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}NetPulse{% endblock %} | Device Monitoring</title>
+  <link rel="stylesheet" href="{% static 'devices/styles.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'devices:dashboard' %}"><span class="brand-mark">N</span> NetPulse <span class="edition">DJANGO</span></a>
+    <nav aria-label="Main navigation">
+      <a href="{% url 'devices:dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>Overview</a>
+      <a href="{% url 'devices:device_list' %}" {% if request.resolver_match.url_name == 'device_list' %}aria-current="page"{% endif %}>Device Inventory</a>
+      <a href="{% url 'admin:index' %}">Administration</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>NetPulse / Hands-on 8 <span>Django ORM &middot; SQLite &middot; Server-rendered templates</span></footer>
+</body>
+</html>
