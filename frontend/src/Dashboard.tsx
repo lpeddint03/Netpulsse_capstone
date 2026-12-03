@@ -15,6 +15,7 @@ import './Dashboard.css'
 import { listDevices, getDeviceSummary, Device, DeviceStatus, DeviceType } from './api'
 import { AddDeviceButton, AddDeviceForm } from './AddDeviceForm'
 import { SearchAndFilter } from './SearchAndFilter'
+import { AnalyticsDashboard } from './AnalyticsDashboard'
 
 type LoadState = 'loading' | 'ready' | 'empty' | 'error'
 
@@ -404,6 +405,11 @@ function LoadingTable() {
               </table>
             </div>
           )}
+        </section>
+
+        <section className="analytics-section-wrapper" aria-labelledby="analytics-title">
+          <h2 id="analytics-title">Analytics</h2>
+          <AnalyticsDashboard refreshTrigger={refreshKey} />
         </section>
 
         <footer className="page-footer">

@@ -16,6 +16,7 @@ from app.logging_config import configure_logging
 from app.routes.alerts import router as alerts_router
 from app.routes.devices import router as devices_router
 from app.routes.health import router as health_router
+from app.routes.analytics import router as analytics_router
 from app.services.device_service import (
 	DeviceAlreadyExistsError,
 	DeviceNotFoundError,
@@ -105,3 +106,4 @@ async def handle_device_not_found(
 app.include_router(devices_router)
 app.include_router(alerts_router)
 app.include_router(health_router)
+app.include_router(analytics_router)

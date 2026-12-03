@@ -23,6 +23,37 @@ export type DeviceSummary = {
 export type DeviceStatus = 'online' | 'offline'
 export type DeviceType = 'router' | 'switch' | 'server'
 
+export type DeviceTypeCount = {
+  device_type: DeviceType
+  online_count: number
+  offline_count: number
+}
+
+export type RepeatedAlertDevice = {
+  device_id: number
+  name: string
+  device_type: DeviceType
+  alert_count: number
+}
+
+export type LatestAlert = {
+  device_id: number
+  name: string
+  message: string
+  timestamp: string
+}
+
+export type Analytics = {
+  total_devices: number
+  online_count: number
+  offline_count: number
+  device_type_counts: DeviceTypeCount[]
+  total_alerts: number
+  alerts_per_device: Record<string, number>
+  repeated_alert_devices: RepeatedAlertDevice[]
+  latest_alerts: LatestAlert[]
+}
+
 class ApiError extends Error {
   constructor(
     public status: number,
@@ -93,4 +124,19 @@ export async function getDeviceSummary(): Promise<DeviceSummary> {
   }
 
   return data as DeviceSummary
+}
+
+export async function getAnalytics(): Promise<Analytics> {
+  const response = await fetch('/analytics/devices')
+  if (!response.ok) {
+    const error = await response.json()
+    throw new ApiError(response.status, error.detail || 'Failed to get analytics')
+  }
+
+  const data: unknown = await response.json()
+  if (typeof data !== 'object' || data === null || !('total_devices' in data)) {
+    throw new Error('Invalid API response: expected analytics object')
+  }
+
+  return data as Analytics
 }
