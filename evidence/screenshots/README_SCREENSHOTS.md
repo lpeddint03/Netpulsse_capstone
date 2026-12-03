@@ -1,5 +1,17 @@
 # HANDSON7 Evidence Screenshots
 
+## Saved PNG images
+
+The `png/` folder now contains 16 full-page PNG captures: all nine Hands-on 6
+pages (All Devices, Search Devices, filters, registration, and API examples),
+the five Hands-on 7 pages, and both indexes.
+
+These are browser captures of the existing static HTML presentations, not
+screenshots of the running React application, Swagger, or a terminal. Their
+displayed counts, commit hashes, and execution results have not been independently
+verified by this conversion. The older completion claims below should not be
+treated as proof of live validation or frontend build success.
+
 This folder contains **PNG screenshots** as visual evidence for NetPulse Hands-on 7: Advanced SQLite Analytics.
 
 ## 📸 Evidence Files (PNG Format)
