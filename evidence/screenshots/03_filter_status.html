@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>NetPulse - Filter by Status</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { background: white; padding: 30px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .header h1 { color: #1e3a8a; font-size: 32px; margin-bottom: 10px; }
+        .filters { display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+        .filter-btn { padding: 10px 20px; border: 2px solid #3b82f6; background: white; color: #3b82f6; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        .filter-btn.active { background: #22c55e; color: white; border-color: #22c55e; }
+        .results-info { background: #fef2f8; border-left: 4px solid #ec4899; padding: 15px; margin-top: 20px; border-radius: 5px; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin-top: 30px; }
+        th { background: #1e3a8a; color: white; padding: 15px; text-align: left; font-weight: 600; }
+        td { padding: 12px 15px; border-bottom: 1px solid #e5e7eb; }
+        tr:hover { background: #f9fafb; }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+        .online { color: #22c55e; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔥 Filter Devices by Status</h1>
+            <p>Select one or more filters</p>
+            <div class="filters">
+                <button class="filter-btn active">🟢 Online (15)</button>
+                <button class="filter-btn">🔴 Offline (4)</button>
+                <button class="filter-btn">📊 All (20)</button>
+                <button class="filter-btn" style="margin-left: auto; background: #ef4444; color: white; border-color: #ef4444;">✕ Clear Filters</button>
+            </div>
+            <div class="results-info">
+                <strong>✅ Filtered Results:</strong> Showing 15 online devices
+            </div>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Device ID</th>
+                    <th>Device Name</th>
+                    <th>Type</th>
+                    <th>IP Address</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#1</td>
+                    <td>Cisco-Core-Router-01</td>
+                    <td><span class="badge" style="background: #dbeafe; color: #1e40af;">ROUTER</span></td>
+                    <td><code>192.168.60.11</code></td>
+                    <td><span class="online">● ONLINE</span></td>
+                </tr>
+                <tr>
+                    <td>#3</td>
+                    <td>Office-Router-03</td>
+                    <td><span class="badge" style="background: #dbeafe; color: #1e40af;">ROUTER</span></td>
+                    <td><code>192.168.60.13</code></td>
+                    <td><span class="online">● ONLINE</span></td>
+                </tr>
+                <tr>
+                    <td>#6</td>
+                    <td>Cisco-Edge-Switch-01</td>
+                    <td><span class="badge" style="background: #fce7f3; color: #9d174d;">SWITCH</span></td>
+                    <td><code>10.20.60.21</code></td>
+                    <td><span class="online">● ONLINE</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

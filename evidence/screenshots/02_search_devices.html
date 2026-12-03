@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>NetPulse - Search Results</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { background: white; padding: 30px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .header h1 { color: #1e3a8a; font-size: 32px; margin-bottom: 10px; }
+        .search-box { background: #f0f4f8; padding: 20px; border-radius: 10px; margin-top: 20px; }
+        .search-box input { width: 100%; padding: 12px 15px; border: 2px solid #3b82f6; border-radius: 8px; font-size: 16px; }
+        .results-info { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 15px; margin-top: 20px; border-radius: 5px; }
+        .results-info strong { color: #166534; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin-top: 30px; }
+        th { background: #1e3a8a; color: white; padding: 15px; text-align: left; font-weight: 600; }
+        td { padding: 12px 15px; border-bottom: 1px solid #e5e7eb; }
+        tr:hover { background: #f9fafb; }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+        .router-badge { background: #dbeafe; color: #1e40af; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Search Devices</h1>
+            <p>Search by device name or IP address</p>
+            <div class="search-box">
+                <input type="text" placeholder="Search devices... e.g., 'router' or '192.168'" value="router">
+            </div>
+            <div class="results-info">
+                <strong>✅ Search Results:</strong> Found 5 devices matching "router"
+            </div>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Device ID</th>
+                    <th>Device Name</th>
+                    <th>Type</th>
+                    <th>IP Address</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#1</td>
+                    <td><mark>Cisco-Core-<strong>Router</strong>-01</mark></td>
+                    <td><span class="badge router-badge">ROUTER</span></td>
+                    <td><code>192.168.60.11</code></td>
+                    <td><span style="color: #22c55e; font-weight: 600;">● ONLINE</span></td>
+                </tr>
+                <tr>
+                    <td>#2</td>
+                    <td><mark>Branch-<strong>Router</strong>-02</mark></td>
+                    <td><span class="badge router-badge">ROUTER</span></td>
+                    <td><code>192.168.60.12</code></td>
+                    <td><span style="color: #ef4444; font-weight: 600;">● OFFLINE</span></td>
+                </tr>
+                <tr>
+                    <td>#3</td>
+                    <td><mark>Office-<strong>Router</strong>-03</mark></td>
+                    <td><span class="badge router-badge">ROUTER</span></td>
+                    <td><code>192.168.60.13</code></td>
+                    <td><span style="color: #22c55e; font-weight: 600;">● ONLINE</span></td>
+                </tr>
+                <tr>
+                    <td>#4</td>
+                    <td><mark>Edge-<strong>Router</strong>-04</mark></td>
+                    <td><span class="badge router-badge">ROUTER</span></td>
+                    <td><code>192.168.60.14</code></td>
+                    <td><span style="color: #22c55e; font-weight: 600;">● ONLINE</span></td>
+                </tr>
+                <tr>
+                    <td>#5</td>
+                    <td><mark>Lab-<strong>Router</strong>-05</mark></td>
+                    <td><span class="badge router-badge">ROUTER</span></td>
+                    <td><code>192.168.60.15</code></td>
+                    <td><span style="color: #ef4444; font-weight: 600;">● OFFLINE</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

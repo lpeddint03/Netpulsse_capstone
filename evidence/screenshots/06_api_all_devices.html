@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>NetPulse - API: GET /devices</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Courier New', monospace; background: #1e1e1e; color: #e0e0e0; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { background: #0d47a1; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+        .header h1 { font-size: 24px; margin-bottom: 10px; }
+        .endpoint { background: #2d2d2d; padding: 10px 15px; border-radius: 5px; margin-bottom: 20px; border-left: 4px solid #4a90e2; }
+        .method { background: #22c55e; color: white; padding: 2px 8px; border-radius: 3px; font-weight: bold; display: inline-block; margin-right: 10px; }
+        .status { background: #22c55e; color: white; padding: 2px 8px; border-radius: 3px; font-weight: bold; display: inline-block; margin-top: 10px; }
+        .response-box { background: #2d2d2d; border: 1px solid #4a90e2; border-radius: 5px; padding: 15px; overflow-x: auto; }
+        .string { color: #ce9178; }
+        .number { color: #b5cea8; }
+        .key { color: #9cdcfe; }
+        .null { color: #c586c0; }
+        pre { font-size: 12px; line-height: 1.4; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔌 API Test: GET /devices</h1>
+            <p>Retrieve all devices from the inventory</p>
+        </div>
+        
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <code>http://127.0.0.1:8000/devices</code>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <span class="status">200 OK</span>
+            <span style="color: #aaa; margin-left: 10px;">Response Time: 45ms</span>
+        </div>
+        
+        <div class="response-box">
+            <pre>[
+  {
+    <span class="key">"device_id"</span>: <span class="number">1</span>,
+    <span class="key">"name"</span>: <span class="string">"Cisco-Core-Router-01"</span>,
+    <span class="key">"device_type"</span>: <span class="string">"router"</span>,
+    <span class="key">"ip_address"</span>: <span class="string">"192.168.60.11"</span>,
+    <span class="key">"status"</span>: <span class="string">"online"</span>
+  },
+  {
+    <span class="key">"device_id"</span>: <span class="number">2</span>,
+    <span class="key">"name"</span>: <span class="string">"Branch-Router-02"</span>,
+    <span class="key">"device_type"</span>: <span class="string">"router"</span>,
+    <span class="key">"ip_address"</span>: <span class="string">"192.168.60.12"</span>,
+    <span class="key">"status"</span>: <span class="string">"offline"</span>
+  },
+  {
+    <span class="key">"device_id"</span>: <span class="number">6</span>,
+    <span class="key">"name"</span>: <span class="string">"Cisco-Edge-Switch-01"</span>,
+    <span class="key">"device_type"</span>: <span class="string">"switch"</span>,
+    <span class="key">"ip_address"</span>: <span class="string">"10.20.60.21"</span>,
+    <span class="key">"status"</span>: <span class="string">"online"</span>
+  }
+]
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

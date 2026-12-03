@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>NetPulse - API: GET /devices/summary</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Courier New', monospace; background: #1e1e1e; color: #e0e0e0; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { background: #0d47a1; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+        .header h1 { font-size: 24px; margin-bottom: 10px; }
+        .endpoint { background: #2d2d2d; padding: 10px 15px; border-radius: 5px; margin-bottom: 20px; border-left: 4px solid #4a90e2; }
+        .method { background: #22c55e; color: white; padding: 2px 8px; border-radius: 3px; font-weight: bold; display: inline-block; margin-right: 10px; }
+        .status { background: #22c55e; color: white; padding: 2px 8px; border-radius: 3px; font-weight: bold; display: inline-block; margin-top: 10px; }
+        .response-box { background: #2d2d2d; border: 1px solid #4a90e2; border-radius: 5px; padding: 15px; overflow-x: auto; }
+        .string { color: #ce9178; }
+        .number { color: #b5cea8; }
+        .key { color: #9cdcfe; }
+        pre { font-size: 12px; line-height: 1.4; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔌 API Test: GET /devices/summary</h1>
+            <p>Get inventory summary and device type counts</p>
+        </div>
+        
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <code>http://127.0.0.1:8000/devices/summary</code>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <span class="status">200 OK</span>
+            <span style="color: #aaa; margin-left: 10px;">Response Time: 28ms</span>
+        </div>
+        
+        <div class="response-box">
+            <pre>{
+  <span class="key">"total_devices"</span>: <span class="number">20</span>,
+  <span class="key">"online_count"</span>: <span class="number">16</span>,
+  <span class="key">"offline_count"</span>: <span class="number">4</span>,
+  <span class="key">"device_types"</span>: [
+    <span class="string">"router"</span>,
+    <span class="string">"server"</span>,
+    <span class="string">"switch"</span>
+  ]
+}
+            </pre>
+        </div>
+    </div>
+</body>
+</html>

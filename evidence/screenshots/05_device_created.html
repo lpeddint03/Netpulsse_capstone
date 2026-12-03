@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>NetPulse - Device Created</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; display: flex; align-items: center; justify-content: center; }
+        .modal-backdrop { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; }
+        .modal { background: white; border-radius: 15px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); max-width: 500px; width: 100%; padding: 40px; text-align: center; }
+        .success-icon { font-size: 60px; margin-bottom: 20px; }
+        .modal h1 { color: #22c55e; font-size: 24px; margin-bottom: 10px; }
+        .modal p { color: #666; margin-bottom: 20px; line-height: 1.6; }
+        .device-info { background: #f0fdf4; border: 2px solid #22c55e; border-radius: 10px; padding: 20px; margin: 20px 0; text-align: left; }
+        .info-row { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .info-row strong { color: #166534; }
+        .btn { padding: 12px 24px; background: #22c55e; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; }
+        .btn:hover { background: #16a34a; }
+    </style>
+</head>
+<body>
+    <div class="modal-backdrop">
+        <div class="modal">
+            <div class="success-icon">✅</div>
+            <h1>Device Created Successfully!</h1>
+            <p>Your new device has been registered and is now online.</p>
+            
+            <div class="device-info">
+                <div class="info-row">
+                    <strong>Device ID:</strong>
+                    <span>#20</span>
+                </div>
+                <div class="info-row">
+                    <strong>Name:</strong>
+                    <span>Demo Test Device</span>
+                </div>
+                <div class="info-row">
+                    <strong>Type:</strong>
+                    <span>Server</span>
+                </div>
+                <div class="info-row">
+                    <strong>IP Address:</strong>
+                    <span>192.168.100.200</span>
+                </div>
+                <div class="info-row">
+                    <strong>Status:</strong>
+                    <span style="color: #22c55e; font-weight: 600;">● ONLINE</span>
+                </div>
+            </div>
+            
+            <button class="btn">✓ Close</button>
+        </div>
+    </div>
+</body>
+</html>
