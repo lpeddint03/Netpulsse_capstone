@@ -1,4 +1,5 @@
 import structlog
+from typing import Optional, Union
 
 from app import events
 from app.models import (
@@ -16,7 +17,7 @@ logger = structlog.get_logger(__name__)
 
 
 class _DeviceError(Exception):
-    def __init__(self, message: str, *, device_id: int | None = None) -> None:
+    def __init__(self, message: str, *, device_id: Optional[int] = None) -> None:
         super().__init__(message)
         self.device_id = device_id if type(device_id) is int else None
 
@@ -49,11 +50,11 @@ class DeviceService:
 
     def list(
         self,
-        status: DeviceStatus | None = None,
-        device_type: DeviceType | None = None,
-        search: str | None = None,
-        limit: int | None = None,
-        offset: int | None = None,
+        status: Optional[DeviceStatus] = None,
+        device_type: Optional[DeviceType] = None,
+        search: Optional[str] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
     ) -> list[DeviceResponse]:
         return self._repository.list_devices(
             status=status,
@@ -97,6 +98,23 @@ class DeviceService:
         previous = self._repository.get_device(device_id)
         if previous is None:
             raise _device_not_found(device_id)
+        device = self._repository.update_status(device_id, data)
+        if device is None:
+            raise _device_not_found(device_id)
+        alert_created = previous.status == "online" and device.status == "offline"
+        if alert_created:
+            events.create_offline_alert(self._repository, device_id)
+        if previous.status != device.status:
+            logger.info("device_status_changed", device_id=device_id)
+        if alert_created:
+            logger.info("offline_alert_created", device_id=device_id)
+        return device
+
+    def delete_device(self, device_id: int) -> DeviceResponse:
+        device = self._repository.delete_device(device_id)
+        if device is None:
+            raise _device_not_found(device_id)
+        return device
 
         device = self._repository.update_status(device_id, data)
         if device is None:

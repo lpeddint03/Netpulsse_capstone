@@ -1,4 +1,5 @@
 from datetime import timezone
+from typing import Optional, Union
 
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
@@ -18,7 +19,7 @@ class SQLAlchemyDeviceRepository:
     def __init__(self, session: Session) -> None:
         self._session = session
 
-    def add_device(self, data: DeviceCreate | DeviceResponse) -> DeviceResponse:
+    def add_device(self, data: Union[DeviceCreate, DeviceResponse]) -> DeviceResponse:
         row = DeviceRow(**data.model_dump())
         self._session.add(row)
         self._session.flush()
@@ -26,11 +27,11 @@ class SQLAlchemyDeviceRepository:
 
     def list_devices(
         self,
-        status: DeviceStatus | None = None,
-        device_type: DeviceType | None = None,
-        search: str | None = None,
-        limit: int | None = None,
-        offset: int | None = None,
+        status: Optional[DeviceStatus] = None,
+        device_type: Optional[DeviceType] = None,
+        search: Optional[str] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
     ) -> list[DeviceResponse]:
         statement = select(DeviceRow)
         if status is not None:
@@ -53,7 +54,7 @@ class SQLAlchemyDeviceRepository:
         rows = self._session.scalars(statement).all()
         return [self._to_device_response(row) for row in rows]
 
-    def get_device(self, device_id: int) -> DeviceResponse | None:
+    def get_device(self, device_id: int) -> Optional[DeviceResponse]:
         row = self._session.scalar(
             select(DeviceRow).where(DeviceRow.device_id == device_id)
         )
@@ -61,7 +62,7 @@ class SQLAlchemyDeviceRepository:
 
     def update_status(
         self, device_id: int, data: StatusUpdate
-    ) -> DeviceResponse | None:
+    ) -> Optional[DeviceResponse]:
         row = self._session.scalar(
             select(DeviceRow).where(DeviceRow.device_id == device_id)
         )
@@ -84,7 +85,7 @@ class SQLAlchemyDeviceRepository:
         ).all()
         return [self._to_alert_response(row) for row in rows]
 
-    def delete_device(self, device_id: int) -> DeviceResponse | None:
+    def delete_device(self, device_id: int) -> Optional[DeviceResponse]:
         row = self._session.scalar(
             select(DeviceRow).where(DeviceRow.device_id == device_id)
         )

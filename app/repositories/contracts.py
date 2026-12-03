@@ -1,4 +1,4 @@
-from typing import Protocol
+from typing import Optional, Union, Protocol
 
 from app.models import (
     AlertResponse,
@@ -11,25 +11,25 @@ from app.models import (
 
 
 class DeviceRepository(Protocol):
-    def add_device(self, data: DeviceCreate | DeviceResponse) -> DeviceResponse: ...
+    def add_device(self, data: Union[DeviceCreate, DeviceResponse]) -> DeviceResponse: ...
 
     def list_devices(
         self,
-        status: DeviceStatus | None = None,
-        device_type: DeviceType | None = None,
-        search: str | None = None,
-        limit: int | None = None,
-        offset: int | None = None,
+        status: Optional[DeviceStatus] = None,
+        device_type: Optional[DeviceType] = None,
+        search: Optional[str] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
     ) -> list[DeviceResponse]: ...
 
-    def get_device(self, device_id: int) -> DeviceResponse | None: ...
+    def get_device(self, device_id: int) -> Optional[DeviceResponse]: ...
 
     def update_status(
         self, device_id: int, data: StatusUpdate
-    ) -> DeviceResponse | None: ...
+    ) -> Optional[DeviceResponse]: ...
 
     def save_alert(self, alert: AlertResponse) -> AlertResponse: ...
 
     def list_alerts(self) -> list[AlertResponse]: ...
 
-    def delete_device(self, device_id: int) -> DeviceResponse | None: ...
+    def delete_device(self, device_id: int) -> Optional[DeviceResponse]: ...

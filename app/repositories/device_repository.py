@@ -1,3 +1,5 @@
+from typing import Optional, Union
+
 from app.models import (
     AlertResponse,
     DeviceCreate,
@@ -14,7 +16,7 @@ class InMemoryDeviceRepository:
         self._alerts: list[AlertResponse] = []
         self._next_id = 1
 
-    def add_device(self, data: DeviceCreate | DeviceResponse) -> DeviceResponse:
+    def add_device(self, data: Union[DeviceCreate, DeviceResponse]) -> DeviceResponse:
         if isinstance(data, DeviceResponse):
             device = data.model_copy(deep=True)
             self._next_id = max(self._next_id, device.device_id + 1)
@@ -26,11 +28,11 @@ class InMemoryDeviceRepository:
 
     def list_devices(
         self,
-        status: DeviceStatus | None = None,
-        device_type: DeviceType | None = None,
-        search: str | None = None,
-        limit: int | None = None,
-        offset: int | None = None,
+        status: Optional[DeviceStatus] = None,
+        device_type: Optional[DeviceType] = None,
+        search: Optional[str] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
     ) -> list[DeviceResponse]:
         devices = sorted(self._devices.values(), key=lambda device: device.device_id)
         if status is not None:
@@ -51,13 +53,13 @@ class InMemoryDeviceRepository:
             devices = devices[:limit]
         return [device.model_copy(deep=True) for device in devices]
 
-    def get_device(self, device_id: int) -> DeviceResponse | None:
+    def get_device(self, device_id: int) -> Optional[DeviceResponse]:
         device = self._devices.get(device_id)
         return device.model_copy(deep=True) if device is not None else None
 
     def update_status(
         self, device_id: int, data: StatusUpdate
-    ) -> DeviceResponse | None:
+    ) -> Optional[DeviceResponse]:
         device = self._devices.get(device_id)
         if device is None:
             return None
@@ -74,6 +76,6 @@ class InMemoryDeviceRepository:
     def list_alerts(self) -> list[AlertResponse]:
         return [alert.model_copy(deep=True) for alert in self._alerts]
 
-    def delete_device(self, device_id: int) -> DeviceResponse | None:
+    def delete_device(self, device_id: int) -> Optional[DeviceResponse]:
         device = self._devices.pop(device_id, None)
         return device.model_copy(deep=True) if device is not None else None

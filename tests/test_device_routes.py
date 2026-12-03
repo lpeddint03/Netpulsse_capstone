@@ -6,6 +6,7 @@ import sys
 from collections.abc import Iterator
 from datetime import datetime
 from pathlib import Path
+from typing import Optional
 
 import pytest
 import structlog
@@ -77,7 +78,7 @@ def client(
 
 @pytest.mark.parametrize("request_id", [None, "trace-123", "bad value", "a" * 65])
 def test_client_request_id_and_rendered_json(
-    client: TestClient, capfd: pytest.CaptureFixture[str], request_id: str | None
+    client: TestClient, capfd: pytest.CaptureFixture[str], request_id: Optional[str]
 ) -> None:
     headers = {} if request_id is None else {"X-Request-ID": request_id}
     response = client.get("/devices/999999", headers=headers)

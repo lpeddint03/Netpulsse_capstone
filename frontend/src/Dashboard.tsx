@@ -12,14 +12,9 @@ import {
   X,
 } from 'lucide-react'
 import './Dashboard.css'
-
-type Device = {
-  device_id: number | string
-  name: string
-  device_type: string
-  ip_address: string
-  status: 'online' | 'offline'
-}
+import { listDevices, getDeviceSummary, Device, DeviceStatus, DeviceType } from './api'
+import { AddDeviceButton, AddDeviceForm } from './AddDeviceForm'
+import { SearchAndFilter } from './SearchAndFilter'
 
 type LoadState = 'loading' | 'ready' | 'empty' | 'error'
 
@@ -31,12 +26,17 @@ function TypeIcon({ type }: { type: string }) {
 }
 
 export default function Dashboard() {
-  const [devices, setDevices] = useState<Device[]>([])
+  const [allDevices, setAllDevices] = useState<Device[]>([])
+  const [filteredDevices, setFilteredDevices] = useState<Device[]>([])
   const [loadState, setLoadState] = useState<LoadState>('loading')
   const [refreshKey, setRefreshKey] = useState(0)
   const [refreshing, setRefreshing] = useState(false)
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null)
   const [errorMessage, setErrorMessage] = useState('')
+  const [showAddDeviceForm, setShowAddDeviceForm] = useState(false)
+  const [search, setSearch] = useState('')
+  const [status, setStatus] = useState<DeviceStatus | null>(null)
+  const [deviceType, setDeviceType] = useState<DeviceType | null>(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -49,7 +49,7 @@ export default function Dashboard() {
         if (!Array.isArray(payload)) throw new Error('The API response was not a device list.')
 
         const records = payload as Device[]
-        setDevices(records)
+        setAllDevices(records)
         setLoadState(records.length === 0 ? 'empty' : 'ready')
         setUpdatedAt(new Date())
         setErrorMessage('')
@@ -66,8 +66,25 @@ export default function Dashboard() {
     return () => controller.abort()
   }, [refreshKey])
 
-  const onlineCount = devices.filter((device) => device.status === 'online').length
-  const offlineCount = devices.filter((device) => device.status === 'offline').length
+  // Apply filters to devices
+  useEffect(() => {
+    const applyFilters = async () => {
+      try {
+        const devices = await listDevices(status, deviceType, search)
+        setFilteredDevices(devices)
+      } catch (error) {
+        console.error('Filter error:', error)
+        setFilteredDevices([])
+      }
+    }
+
+    if (loadState === 'ready') {
+      void applyFilters()
+    }
+  }, [search, status, deviceType, loadState, refreshKey])
+
+  const onlineCount = allDevices.filter((device) => device.status === 'online').length
+  const offlineCount = allDevices.filter((device) => device.status === 'offline').length
   const connectionLabel = loadState === 'error'
     ? 'API unavailable'
     : loadState === 'loading'
@@ -76,8 +93,23 @@ export default function Dashboard() {
 
   function refreshInventory() {
     setRefreshing(true)
-    if (devices.length === 0) setLoadState('loading')
+    if (allDevices.length === 0) setLoadState('loading')
     setRefreshKey((key) => key + 1)
+  }
+
+  function handleAddDeviceSuccess() {
+    setShowAddDeviceForm(false)
+    // Reset filters to show newly added device
+    setSearch('')
+    setStatus(null)
+    setDeviceType(null)
+    refreshInventory()
+  }
+
+  function handleClearFilters() {
+    setSearch('')
+    setStatus(null)
+    setDeviceType(null)
   }
 
   return (
@@ -98,6 +130,169 @@ export default function Dashboard() {
 
       <main className="dashboard" id="inventory">
         <section className="page-heading" aria-labelledby="page-title">
+          <div>
+            <p className="eyebrow"><span /> LIVE INVENTORY</p>
+            <h1 id="page-title">Device inventory</h1>
+            <p className="page-description">A current view of registered network equipment.</p>
+          </div>
+          <div className="heading-actions">
+            <AddDeviceButton 
+              onClick={() => setShowAddDeviceForm(true)} 
+              disabled={loadState === 'loading'}
+            />
+            <div className="sync-copy" aria-live="polite">
+              <span className="sync-label">LAST SYNC</span>
+              <span className="sync-time">
+                {updatedAt ? updatedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Waiting'}
+              </span>
+            </div>
+            <button
+              className="refresh-button"
+              type="button"
+              onClick={refreshInventory}
+              disabled={refreshing || loadState === 'loading'}
+              aria-label="Refresh device inventory"
+              title="Refresh inventory"
+            >
+              <RefreshCw aria-hidden="true" size={16} className={refreshing ? 'spinning' : ''} />
+              <span>Refresh</span>
+            </button>
+          </div>
+        </section>
+
+        <section className="metrics" aria-label="Device summary">
+          <article className="metric-card metric-total">
+            <div className="metric-topline">
+              <span className="metric-label">TOTAL DEVICES</span>
+              <span className="metric-icon"><Network aria-hidden="true" size={18} /></span>
+            </div>
+            <p className="metric-value">{loadState === 'loading' ? '—' : allDevices.length}</p>
+            <p className="metric-note">Registered in inventory</p>
+          </article>
+          <article className="metric-card">
+            <div className="metric-topline">
+              <span className="metric-label">ONLINE</span>
+              <span className="metric-icon metric-icon-online"><Check aria-hidden="true" size={18} /></span>
+            </div>
+            <p className="metric-value">{loadState === 'loading' ? '—' : onlineCount}</p>
+            <p className="metric-note">Reporting as available</p>
+          </article>
+          <article className="metric-card">
+            <div className="metric-topline">
+              <span className="metric-label">OFFLINE</span>
+              <span className="metric-icon metric-icon-offline"><X aria-hidden="true" size={18} /></span>
+            </div>
+            <p className="metric-value">{loadState === 'loading' ? '—' : offlineCount}</p>
+            <p className="metric-note">Currently unavailable</p>
+          </article>
+        </section>
+
+        <section className="inventory-section" aria-labelledby="inventory-title">
+          <div className="section-heading">
+            <div>
+              <h2 id="inventory-title">All devices</h2>
+              <p>Inventory records from the NetPulse API</p>
+            </div>
+            <span className="record-count" aria-live="polite">
+              {loadState === 'ready' ? `${filteredDevices.length} records` : loadState === 'empty' ? '0 records' : ' '}
+            </span>
+          </div>
+
+          {loadState === 'ready' && (
+            <SearchAndFilter
+              search={search}
+              onSearchChange={setSearch}
+              status={status}
+              onStatusChange={setStatus}
+              deviceType={deviceType}
+              onDeviceTypeChange={setDeviceType}
+              onClearFilters={handleClearFilters}
+              disabled={loadState === 'loading'}
+            />
+          )}
+
+          {loadState === 'loading' && <LoadingTable />}
+          {loadState === 'error' && (
+            <div className="state-panel" role="alert">
+              <span className="state-icon state-icon-error"><AlertTriangle aria-hidden="true" size={21} /></span>
+              <h3>Could not load devices</h3>
+              <p>{errorMessage || 'Check that the API is running, then try again.'}</p>
+              <button className="state-action" type="button" onClick={refreshInventory}>
+                <RefreshCw aria-hidden="true" size={15} /> Try again
+              </button>
+            </div>
+          )}
+          {loadState === 'empty' && (
+            <div className="state-panel">
+              <span className="state-icon"><Wifi aria-hidden="true" size={21} /></span>
+              <h3>No devices registered</h3>
+              <p>Devices will appear here when they are added to the inventory.</p>
+            </div>
+          )}
+          {loadState === 'ready' && filteredDevices.length === 0 && (search || status || deviceType) && (
+            <div className="state-panel">
+              <span className="state-icon"><Wifi aria-hidden="true" size={21} /></span>
+              <h3>No matching devices</h3>
+              <p>Try adjusting your search or filters.</p>
+            </div>
+          )}
+          {loadState === 'ready' && filteredDevices.length > 0 && (
+            <div className="table-scroll">
+              <table className="device-table">
+                <thead>
+                  <tr><th scope="col">ID</th><th scope="col">DEVICE</th><th scope="col">TYPE</th><th scope="col">IP ADDRESS</th><th scope="col">STATUS</th></tr>
+                </thead>
+                <tbody>
+                  {filteredDevices.map((device) => (
+                    <tr key={String(device.device_id)}>
+                      <td className="id-cell">{device.device_id}</td>
+                      <td className="name-cell">{device.name}</td>
+                      <td>
+                        <span className="type-cell">
+                          <span className="type-icon"><TypeIcon type={device.device_type} /></span>
+                          <span>{device.device_type}</span>
+                        </span>
+                      </td>
+                      <td className="ip-cell">{device.ip_address}</td>
+                      <td>
+                        <span className={`status-badge ${device.status === 'online' ? 'status-online' : 'status-offline'}`}>
+                          <span className="status-dot" />{device.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+
+        <footer className="page-footer">
+          <span><span className="footer-pulse" /> INVENTORY SERVICE</span>
+          <span>{allDevices.length} {allDevices.length === 1 ? 'device' : 'devices'} tracked</span>
+        </footer>
+      </main>
+
+      {showAddDeviceForm && (
+        <AddDeviceForm 
+          onSuccess={handleAddDeviceSuccess} 
+          onCancel={() => setShowAddDeviceForm(false)} 
+        />
+      )}
+    </div>
+  )
+}
+
+function LoadingTable() {
+  return (
+    <div className="loading-state" aria-label="Loading devices" aria-busy="true">
+      <div className="loading-heading"><span /><span /><span /><span /><span /></div>
+      {[0, 1, 2, 3].map((row) => (
+        <div className="loading-row" key={row}><span /><span /><span /><span /><span /></div>
+      ))}
+    </div>
+  )
+}
           <div>
             <p className="eyebrow"><span /> LIVE INVENTORY</p>
             <h1 id="page-title">Device inventory</h1>

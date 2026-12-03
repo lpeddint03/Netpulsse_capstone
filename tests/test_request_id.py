@@ -2,6 +2,7 @@ import asyncio
 import json
 import logging
 import re
+from typing import Optional
 
 import pytest
 import structlog
@@ -17,7 +18,7 @@ from app.services.device_service import DeviceAlreadyExistsError, DeviceService
 
 
 async def send_request(
-    path: str, request_id: str | None = None, method: str = "GET", body: bytes = b"",
+    path: str, request_id: Optional[str] = None, method: str = "GET", body: bytes = b"",
     query_string: bytes = b"",
 ):
     headers = []
@@ -65,7 +66,7 @@ async def send_request(
 
 
 @pytest.mark.parametrize("request_id", [None, "", "bad value", "bad/value", "a" * 65, "é"])
-def test_missing_or_invalid_request_id_is_replaced(request_id: str | None) -> None:
+def test_missing_or_invalid_request_id_is_replaced(request_id: Optional[str]) -> None:
     status, headers, body = asyncio.run(send_request("/health", request_id))
 
     assert status == 200

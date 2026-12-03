@@ -1,4 +1,5 @@
 import logging
+from datetime import datetime, timezone
 
 import structlog
 
@@ -10,6 +11,14 @@ def redact_sensitive_fields(_logger, _method_name, event_dict):
     for key in event_dict:
         if isinstance(key, str) and key.casefold() in _SENSITIVE_FIELDS:
             event_dict[key] = "***"
+    return event_dict
+
+
+def _format_timestamp(_logger, _method_name, event_dict):
+    """Format timestamp to ISO format with +00:00 instead of Z for fromisoformat compatibility."""
+    if "timestamp" in event_dict:
+        # Convert Z to +00:00
+        event_dict["timestamp"] = event_dict["timestamp"].replace("Z", "+00:00")
     return event_dict
 
 
@@ -29,6 +38,7 @@ def configure_logging() -> None:
             structlog.processors.TimeStamper(fmt="iso", utc=True),
             structlog.processors.format_exc_info,
             redact_sensitive_fields,
+            _format_timestamp,
             structlog.processors.JSONRenderer(),
         ],
         wrapper_class=_BoundLogger,

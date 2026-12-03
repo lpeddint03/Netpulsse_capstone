@@ -1,5 +1,6 @@
 import structlog
 from fastapi import APIRouter, Depends, Query, status
+from typing import Optional
 
 from app.dependencies import get_device_service
 from app.models import (
@@ -21,11 +22,11 @@ DEFAULT_PAGE_SIZE = 20
 
 @router.get("", response_model=list[DeviceResponse])
 def list_devices(
-    status_filter: DeviceStatus | None = Query(default=None, alias="status"),
-    device_type: DeviceType | None = None,
-    search: str | None = None,
-    limit: int | None = Query(default=None, ge=1, le=100),
-    offset: int | None = Query(default=None, ge=0),
+    status_filter: Optional[DeviceStatus] = Query(default=None, alias="status"),
+    device_type: Optional[DeviceType] = None,
+    search: Optional[str] = None,
+    limit: Optional[int] = Query(default=None, ge=1, le=100),
+    offset: Optional[int] = Query(default=None, ge=0),
     service: DeviceService = Depends(get_device_service, scope="function"),
 ) -> list[DeviceResponse]:
     if offset is not None and limit is None:
