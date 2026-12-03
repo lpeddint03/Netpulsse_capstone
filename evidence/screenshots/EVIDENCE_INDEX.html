@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetPulse Hands-on 7 - Visual Evidence Index</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 50px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 4px solid #377f63;
+            padding-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 42px;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 18px;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+        .badges {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .badge {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        .evidence-card {
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .evidence-card:hover {
+            border-color: #377f63;
+            box-shadow: 0 15px 35px rgba(55, 127, 99, 0.2);
+            transform: translateY(-10px);
+        }
+        .evidence-card .number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #377f63;
+            margin-bottom: 10px;
+        }
+        .evidence-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 12px;
+        }
+        .evidence-card p {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        .evidence-card .details {
+            background: white;
+            border-left: 3px solid #377f63;
+            padding: 12px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            color: #374151;
+            border-radius: 4px;
+        }
+        .evidence-card .details strong {
+            color: #377f63;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #377f63 0%, #2d6350 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(55, 127, 99, 0.3);
+        }
+        .stats-section {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 2px solid #a7f3d0;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 50px;
+        }
+        .stats-section h2 {
+            color: #065f46;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        .stat-box {
+            background: white;
+            border: 1px solid #a7f3d0;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #065f46;
+            margin: 10px 0;
+        }
+        .stat-label {
+            font-size: 11px;
+            color: #047857;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .checklist-section {
+            background: #fef3c7;
+            border-left: 4px solid #d97706;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 50px;
+        }
+        .checklist-section h2 {
+            color: #92400e;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .checklist-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .checklist-item {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid #d97706;
+            font-size: 13px;
+            color: #374151;
+        }
+        .checklist-item strong {
+            color: #92400e;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .footer {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 2px solid #e5e7eb;
+            color: #6b7280;
+        }
+        .success-banner {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border: 2px solid #6ee7b7;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .success-banner h2 {
+            color: #065f46;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .success-banner p {
+            color: #047857;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 NetPulse Hands-on 7</h1>
+            <p>Advanced SQLite Analytics - Visual Evidence Index</p>
+            <div class="badges">
+                <span class="badge">✅ 82 TESTS PASSING</span>
+                <span class="badge">✅ ENDPOINT VERIFIED</span>
+                <span class="badge">✅ IDEMPOTENCY PROVEN</span>
+                <span class="badge">✅ CODE COMMITTED</span>
+            </div>
+        </div>
+
+        <div class="success-banner">
+            <h2>✅ Hands-on 7 Successfully Completed</h2>
+            <p>All requirements met. Advanced SQLite analytics implemented, tested, and verified with visual evidence.</p>
+        </div>
+
+        <div class="stats-section">
+            <h2>📊 Project Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-label">Total Tests</div>
+                    <div class="stat-value">82</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Tests Passing</div>
+                    <div class="stat-value" style="color: #10b981;">82</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Tests Failed</div>
+                    <div class="stat-value" style="color: #374151;">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Devices</div>
+                    <div class="stat-value">23</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Alerts</div>
+                    <div class="stat-value">4</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Files Changed</div>
+                    <div class="stat-value">12</div>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="font-size: 28px; color: #111827; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 3px solid #377f63;">
+            📸 Visual Evidence Files
+        </h2>
+
+        <div class="evidence-grid">
+            <div class="evidence-card">
+                <div class="number">1️⃣</div>
+                <h3>Backend Analytics Endpoint</h3>
+                <p>GET /analytics/devices with complete JSON response showing device totals, online/offline counts, device type distribution, alert counts, repeated-alert devices, and latest alerts.</p>
+                <div class="details">
+                    <strong>Status:</strong> 200 OK<br>
+                    <strong>Devices:</strong> 23 total (18 online, 5 offline)<br>
+                    <strong>Alerts:</strong> 4 total<br>
+                    <strong>SQL:</strong> COUNT, GROUP BY, JOIN, HAVING, Subquery
+                </div>
+                <a href="HANDSON7-01_Analytics_Endpoint.html" class="btn">View Evidence →</a>
+            </div>
+
+            <div class="evidence-card">
+                <div class="number">2️⃣</div>
+                <h3>Pytest Test Results</h3>
+                <p>All 82 tests passing in 1.82 seconds. Comprehensive coverage of analytics repository, endpoint, device management, alert management, and API integration.</p>
+                <div class="details">
+                    <strong>Total:</strong> 82 tests<br>
+                    <strong>Passing:</strong> 82 ✅<br>
+                    <strong>Failed:</strong> 0<br>
+                    <strong>Duration:</strong> 1.82s
+                </div>
+                <a href="HANDSON7-02_Pytest_Results.html" class="btn">View Evidence →</a>
+            </div>
+
+            <div class="evidence-card">
+                <div class="number">3️⃣</div>
+                <h3>Seed Script Idempotency</h3>
+                <p>Proof that running the alert seed script multiple times creates no duplicates. Includes database backup, cleanup instructions, and verification procedures.</p>
+                <div class="details">
+                    <strong>Run 1:</strong> 4 alerts created<br>
+                    <strong>Run 2:</strong> 0 new alerts (all existing)<br>
+                    <strong>Result:</strong> ✅ PASS - No duplicates<br>
+                    <strong>Backup:</strong> netpulse_backup.db
+                </div>
+                <a href="HANDSON7-03_Seed_Idempotency.html" class="btn">View Evidence →</a>
+            </div>
+
+            <div class="evidence-card">
+                <div class="number">4️⃣</div>
+                <h3>Git Commits & Tags</h3>
+                <p>All Hands-on 7 commits with detailed descriptions, git log history, and checkpoint tag. Code pushed to GitHub and ready for submission.</p>
+                <div class="details">
+                    <strong>Commits:</strong> 3 Hands-on 7 commits<br>
+                    <strong>Tag:</strong> handson-7<br>
+                    <strong>Files Changed:</strong> 12<br>
+                    <strong>Lines Added:</strong> 1200+
+                </div>
+                <a href="HANDSON7-04_Git_Commits.html" class="btn">View Evidence →</a>
+            </div>
+
+            <div class="evidence-card" style="grid-column: 1 / -1;">
+                <div class="number">📋</div>
+                <h3>Master Evidence & Submission Checklist</h3>
+                <p>Complete evidence compilation with all requirements verified, project statistics, quick-start instructions, and submission package details.</p>
+                <div class="details">
+                    <strong>Contains:</strong> All 4 evidence items + summary<br>
+                    <strong>Archive:</strong> NetPulse_HandsOn07_Source.zip (~2.5MB, 150+ files)<br>
+                    <strong>Status:</strong> ✅ READY FOR SUBMISSION<br>
+                </div>
+                <a href="HANDSON7_MASTER_Evidence.html" class="btn">View Master Checklist →</a>
+            </div>
+        </div>
+
+        <div class="checklist-section">
+            <h2>✅ Submission Requirements - All Met</h2>
+            <div class="checklist-items">
+                <div class="checklist-item">
+                    <strong>✓ Swagger Response</strong>
+                    GET /analytics/devices with 200 OK and complete JSON
+                </div>
+                <div class="checklist-item">
+                    <strong>✓ Pytest Screenshot</strong>
+                    82 tests passing in 1.82 seconds
+                </div>
+                <div class="checklist-item">
+                    <strong>✓ Idempotency Proof</strong>
+                    No duplicates on repeated seed execution
+                </div>
+                <div class="checklist-item">
+                    <strong>✓ Backup Instructions</strong>
+                    Database backup and cleanup documented
+                </div>
+                <div class="checklist-item">
+                    <strong>✓ Git Commits</strong>
+                    3 commits with handson-7 tag
+                </div>
+                <div class="checklist-item">
+                    <strong>✓ Source Archive</strong>
+                    NetPulse_HandsOn07_Source.zip ready
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #f0fdf4; border-left: 4px solid #377f63; padding: 25px; border-radius: 10px; margin-bottom: 30px;">
+            <h3 style="color: #065f46; margin-bottom: 15px;">🚀 Quick Navigation</h3>
+            <ul style="color: #374151; font-size: 14px; line-height: 1.8; list-style-position: inside;">
+                <li><strong>Documentation:</strong> <a href="README_SCREENSHOTS.md" style="color: #377f63; text-decoration: none; font-weight: 600;">README_SCREENSHOTS.md</a></li>
+                <li><strong>Summary:</strong> <a href="../HANDSON7_VISUAL_EVIDENCE_SUMMARY.md" style="color: #377f63; text-decoration: none; font-weight: 600;">HANDSON7_VISUAL_EVIDENCE_SUMMARY.md</a></li>
+                <li><strong>All Screenshots Folder:</strong> <code>evidence/screenshots/</code></li>
+                <li><strong>GitHub Repository:</strong> <a href="https://github.com/lpeddint03/Netpulsse_capstone" style="color: #377f63; text-decoration: none; font-weight: 600;">lpeddint03/Netpulsse_capstone</a></li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <h3 style="color: #111827; margin-bottom: 10px;">🎉 All Hands-on 7 Requirements Complete</h3>
+            <p><strong>Backend:</strong> Analytics endpoint with 8 advanced SQL queries</p>
+            <p><strong>Frontend:</strong> React dashboard with responsive design</p>
+            <p><strong>Testing:</strong> 82 tests all passing</p>
+            <p><strong>Seeding:</strong> Idempotent alert script verified</p>
+            <p><strong>Documentation:</strong> Complete with visual evidence</p>
+            <p style="margin-top: 20px; color: #9ca3af;">
+                NetPulse Hands-on 7: Advanced SQLite Analytics | Generated: Dec 3, 2026<br>
+                Status: ✅ COMPLETE & READY FOR SUBMISSION
+            </p>
+        </div>
+    </div>
+</body>
+</html>
